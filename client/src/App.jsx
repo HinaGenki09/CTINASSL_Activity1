@@ -1,6 +1,6 @@
-
 import { useState, useEffect } from "react";
 import "./App.css";
+import Auth from "./components/Auth";
 
 const defaultMolecules = [
   {
@@ -34,6 +34,8 @@ const defaultMolecules = [
 ];
 
 function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
   // Load saved molecules from localStorage
   const [molecules, setMolecules] = useState(() => {
     try {
@@ -153,6 +155,12 @@ function App() {
       molecule.formula.toLowerCase().includes(keyword)
     );
   });
+
+  if (!isLoggedIn) {
+    return (
+      <Auth onLoginSuccess={() => setIsLoggedIn(true)} />
+    );
+  }
 
   return (
     <div className="website">
@@ -481,4 +489,3 @@ function App() {
 }
 
 export default App;
-

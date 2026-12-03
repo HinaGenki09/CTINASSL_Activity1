@@ -8,8 +8,13 @@ const {
     createUser,
     getUser,
     updateUser,
-    deleteUser
+    deleteUser,
+    registerUser,
+    loginUser
 } = require('../controller/userController');
+
+router.post('/register', registerUser);
+router.post('/login', loginUser);
 
 router.get('/', getUsers);
 router.post('/', createUser);
