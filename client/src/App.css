@@ -654,3 +654,70 @@ footer p {
     padding: 25px 20px;
   }
 }
+
+
+.logout-button {
+  background-color: transparent;
+  color: #256b5b;
+  border: 1px solid #256b5b;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.logout-button:hover {
+  background-color: #256b5b;
+  color: white;
+}
+
+
+.account-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  position: relative;
+}
+
+.profile-button {
+  background-color: #256b5b;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.profile-button:hover {
+  background-color: #194c40;
+}
+
+.profile-card {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  width: 250px;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+  z-index: 100;
+}
+
+.profile-card h3 {
+  color: #256b5b;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.profile-card p {
+  font-size: 14px;
+  color: #444;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+}
+

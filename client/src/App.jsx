@@ -34,7 +34,62 @@ const defaultMolecules = [
 ];
 
 function App() {
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+ const [isLoggedIn, setIsLoggedIn] = useState(
+    !!localStorage.getItem('token')
+);
+
+const [currentUser, setCurrentUser] = useState(null);
+const [showProfile, setShowProfile] = useState(false);
+
+
+// Get logged-in user's profile from the backend
+useEffect(() => {
+    const fetchProfile = async () => {
+        const token = localStorage.getItem('token');
+
+        if (!token) {
+            setCurrentUser(null);
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                'http://localhost:8000/api/users/profile',
+                {
+                    method: 'GET',
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.status === 401) {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                setCurrentUser(null);
+                setIsLoggedIn(false);
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(data.message || 'Unable to load profile.');
+            }
+
+            setCurrentUser(data);
+            localStorage.setItem('user', JSON.stringify(data));
+
+        } catch (error) {
+            console.error('Profile error:', error.message);
+        }
+    };
+
+    if (isLoggedIn) {
+        fetchProfile();
+    }
+}, [isLoggedIn]);
+
 
   // Load saved molecules from localStorage
   const [molecules, setMolecules] = useState(() => {
@@ -156,11 +211,25 @@ function App() {
     );
   });
 
+  const handleLogout = () => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+
+    setCurrentUser(null);
+    setIsLoggedIn(false);
+    setShowProfile(false);
+};
+
   if (!isLoggedIn) {
     return (
-      <Auth onLoginSuccess={() => setIsLoggedIn(true)} />
+        <Auth
+            onLoginSuccess={(user) => {
+                setCurrentUser(user);
+                setIsLoggedIn(true);
+            }}
+        />
     );
-  }
+}
 
   return (
     <div className="website">
@@ -179,6 +248,46 @@ function App() {
           <a href="#about">About</a>
           <a href="#molecules">Explore</a>
         </div>
+
+        <div className="account-area">
+
+    <button
+        className="profile-button"
+        onClick={() => setShowProfile(!showProfile)}
+    >
+        My Profile
+    </button>
+
+    <button
+        className="logout-button"
+        onClick={handleLogout}
+    >
+        Log Out
+    </button>
+
+    {showProfile && (
+        <div className="profile-card">
+            <h3>My Profile</h3>
+
+            <p>
+                <strong>Name:</strong> {currentUser?.name || 'Not available'}
+            </p>
+
+            <p>
+                <strong>Email:</strong> {currentUser?.email || 'Not available'}
+            </p>
+
+            <p>
+                <strong>Course:</strong> {currentUser?.course || 'Not available'}
+            </p>
+
+            <p>
+                <strong>Section:</strong> {currentUser?.section || 'Not available'}
+            </p>
+        </div>
+    )}
+
+</div>
 
         <a href="#molecules" className="nav-button">
           Get Started

@@ -194,6 +194,23 @@ const deleteUser = async (request, response) => {
     }
 };
 
+
+const getProfile = async (request, response) => {
+    try {
+        response.status(200).json({
+            id: request.user._id,
+            name: request.user.name,
+            email: request.user.email,
+            course: request.user.course,
+            section: request.user.section
+        });
+    } catch (error) {
+        response.status(500).json({
+            message: error.message
+        });
+    }
+};
+
 module.exports = {
     getUsers,
     createUser,
@@ -201,5 +218,6 @@ module.exports = {
     updateUser,
     deleteUser,
     registerUser,
-    loginUser
+    loginUser,
+    getProfile
 };

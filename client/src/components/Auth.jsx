@@ -71,8 +71,10 @@ const handleSubmit = async (event) => {
             return;
         }
 
-        localStorage.setItem('token', data.token);
-        onLoginSuccess();
+       localStorage.setItem('token', data.token);
+localStorage.setItem('user', JSON.stringify(data.user));
+
+onLoginSuccess(data.user);
 
     } catch (error) {
         setMessage('Unable to connect to the server.');
