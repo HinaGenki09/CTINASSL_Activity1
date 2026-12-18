@@ -1,6 +1,8 @@
+
 require('dotenv').config();
 const cors = require('cors');
 const express = require('express');
+const path = require('path');
 const connectDB = require('./Components/config/dbConnect');
 const userRouter = require('./Components/router/userRouter');
 
@@ -8,15 +10,18 @@ connectDB();
 
 const app = express();
 
-app.use(cors());
+const buildPath = path.join(__dirname, '../client/build');
 
+app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use('/api/users', userRouter);
 
-app.get('/', (request, response) => {
-    response.status(200).send('Welcome to ChemAR API!');
+app.use(express.static(buildPath));
+
+app.get('/{*splat}', (request, response) => {
+    response.sendFile(path.join(buildPath, 'index.html'));
 });
 
 app.listen(8000, error => {
